@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar";
 import { useState } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import Hero from "./components/Herobanner";
 
 const App = () => {
   const [darkMode, setDarkMode] = useState(true);
@@ -16,6 +17,10 @@ const App = () => {
     document.documentElement.classList.add("dark");
   }, []);
 
+  useEffect(()=>{
+    AOS.refresh();
+  }, [darkMode]);
+
   const toggleDarkMode = () => {
     const newMode = !darkMode;
     setDarkMode(newMode);
@@ -28,6 +33,7 @@ const App = () => {
         : 'bg-linear-to-br from-gray-50 to-blue-50 text-gray-900 min-h-screen'
     }>
       <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+      <Hero/>
     </div>
   );
 };
