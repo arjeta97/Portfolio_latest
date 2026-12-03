@@ -23,6 +23,14 @@ npm run preview
 npm run lint
 ```
 
+## Deploy to GitHub Pages
+
+The GitHub Actions workflow builds and deploys the site whenever changes are
+pushed to `main`. In the repository settings, set **Pages → Build and
+deployment → Source** to **GitHub Actions**. After the first successful
+workflow, the site will be available at
+`https://arjeta97.github.io/Portfolio_latest/`.
+
 ## Personalize
 
 Update the project list in `src/components/Projects.jsx`. The contact button
