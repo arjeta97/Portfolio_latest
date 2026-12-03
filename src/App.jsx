@@ -1,41 +1,35 @@
-import React, { use, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
-import { useState } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import Hero from "./components/Herobanner";
+import About from "./components/About";
+import Skills from "./components/Skills";
+import Projects from "./components/Projects";
+import CvSection from "./components/CvSection";
+import Contact from "./components/Contact";
 
-const App = () => {
+function App() {
   const [darkMode, setDarkMode] = useState(true);
 
-  useEffect(()=>{
-    AOS.init ({
-      duration: 1000,
-      once:false,
-      offset:100
-    });
-    document.documentElement.classList.add("dark");
-  }, []);
-
-  useEffect(()=>{
-    AOS.refresh();
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", darkMode);
   }, [darkMode]);
 
-  const toggleDarkMode = () => {
-    const newMode = !darkMode;
-    setDarkMode(newMode);
-    document.documentElement.classList.toggle("dark");
-  };
   return (
-    <div className={
-      darkMode
-        ? 'bg-linear-to-br from-gray-900 via-[#0d182e] to-gray-900 text-white min-h-screen'
-        : 'bg-linear-to-br from-gray-50 to-blue-50 text-gray-900 min-h-screen'
-    }>
-      <Navbar darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
-      <Hero/>
+    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-[#080d18] dark:text-white">
+      <Navbar
+        darkMode={darkMode}
+        toggleDarkMode={() => setDarkMode((current) => !current)}
+      />
+      <main>
+        <Hero darkMode={darkMode} />
+        <About darkMode={darkMode} />
+        <Skills darkMode={darkMode} />
+        <Projects darkMode={darkMode} />
+        <CvSection darkMode={darkMode} />
+        <Contact darkMode={darkMode} />
+      </main>
     </div>
   );
-};
+}
 
 export default App;

@@ -1,167 +1,119 @@
-import React from "react";
-import { motion } from "framer-motion";
 import { useState } from "react";
-import { Sun, Moon } from "lucide-react";
-import { Menu } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 
-const Navbar = ({ darkMode, toggleDarkMode }) => {
-    const [activeSection, setActiveSection] = useState("home");
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
+const navItems = [
+  { name: "About", href: "#about" },
+  { name: "Skills", href: "#skills" },
+  { name: "Projects", href: "#projects" },
+  { name: "CV", href: "#cv" },
+];
 
-    const navitems = [
-        { name: "Home", href: "#home" },
-        { name: "About", href: "#about" },
-        { name: "Projects", href: "#projects" },
-        { name: "Contact", href: "#contact" },
-    ];
+function Navbar({ darkMode, toggleDarkMode }) {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-    const lightColors = {
-        navBg: "bg-linear-to-br from-orange-200 to-white",
-        textPrimary: "text-gray-900",
-        textSecondary: "text-gray-800",
-        textHover: "text-orange-400",
-        textActive: "text-orange-400",
-        indicator: "from-orange-500 to-amber-500",
-        button:"from-orange-500 to-amber-500 "
-    };
+  const closeMenu = () => setIsMenuOpen(false);
 
-    const darkColors = {
-        navBg: "bg-linear-to-br from-gray-700 to-black",
-        textPrimary: "text-white",
-        textSecondary: "text-gray-300",
-        textHover: "text-orange-400",
-        textActive: "text-orange-600",
-        indicator: "from-orange-500 to-amber-500",
-        button:"from-orange-500 to-amber-500 "
-    };
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
+      <nav
+        aria-label="Main navigation"
+        className={`relative mx-auto flex max-w-6xl items-center justify-between rounded-2xl border px-4 py-3 shadow-lg backdrop-blur-xl sm:px-6 ${
+          darkMode
+            ? "border-white/10 bg-[#0b1220]/85"
+            : "border-slate-200 bg-white/90"
+        }`}
+      >
+        <a
+          href="#home"
+          onClick={closeMenu}
+          className="text-xl font-bold tracking-tight"
+          aria-label="Arjeta, home"
+        >
+          Arjeta<span className="text-orange-500">.</span>
+        </a>
 
-    const colors = darkMode ? darkColors : lightColors;
-
-    const handleNavClick = (itemNAME) =>{
-        setActiveSection(itemNAME.toLowerCase());
-        setIsMenuOpen(false);
-    }
-
-    return(
-        <div className="flex justify-center w-full fixed z-50 mt-4">
-            <motion.nav initial={{ y: -100 }} animate={{ y: 0}} transition={{ duration: 0.5 }} 
-            className={`flex items-center justify-center ${colors.navBg} backdrop-blur-lg rounded-2xl px-4 lg:px-8 py-2 shdow-lg`}>
-                <div className="flex items-center justify-between w-full space-x-6 lg:space-x-8">
-                    <motion.a href="/" whileHover={{scale: 1.05}} className="flex items-center space-x-2">
-                    <span className={`text-xl font-bold ${colors.textPrimary}`}>
-                        Portfolio <span className={`text-orange-500`}>.</span>
-                    </span>
-                    </motion.a>
-
-                    <div className="hidden lg:flex items-center space-x-6"> 
-                        {navitems.map((item) => (
-                            <a
-                                key={item.name}
-                                href={item.href}
-                                onClick={() => handleNavClick(item.name)}
-                                className="relative"
-                            >
-                            <motion.span
-                                className={`font-medium transition-colors duration-300 
-                                ${activeSection === item.name.toLowerCase() ? colors.textActive : `${colors.textSecondary} hover:text-orange-500`}`}
-                                whileHover={{ scale: 1.1 }}
-                                whileTap={{scale: 0.95}}
-                            >
-                                {item.name}
-                            </motion.span>
-                                    {activeSection === item.name.toLowerCase() && (
-                                        <motion.div
-                                        layoutId="navbar-indicator"
-                                        className={`absolute bottom-0 left-0 right-0 h-0.5 ${colors.indicator}`}
-                                        >
-
-                                        </motion.div>
-                                            
-                                    )}
-                            </a>
-                        ))}
-                    </div>
-
-                    <div className="flex items-center space-x-2">
-                        <motion.button 
-                        onClick={toggleDarkMode}
-                        whileHover={{ scale: 1.1 }}
-                        whileTap={{ scale: 0.95 }}
-                        className={`p-2 rounded-full ${darkMode ? 'bg-gray-700' : 'bg-gray-200'} transition-colors`}
-                           aria-label={darkMode ? "Light Mode" : "Dark Mode"}>
-                            {darkMode ? (
-                                <Sun className="w-5 h-5 text-yellow-300" />
-                            ) : (
-                                <Moon className="w-5 h-5 text-gray-800" />  
-                            )}
-                        </motion.button>
-
-                     <motion.a
-                        href="#contact"
-                        whileHover={{ scale: 1.05}}
-                        whileTap={{scale:0.95}}
-                        className={`hidden lg:block px-6 py-2 font-semibold rounded-full bg-linear-to-r ${colors.button} text-white shadow-md hover:shadow-lg transition-shadow`}
-                    >
-                        Hire me
-                     </motion.a>
-                    </div>
-
-
-                    <div className="lg:hidden">
-                        {/* Mobile menu button */}
-                        <motion.button 
-                        whileTap={{scale: 0.9}}
-                        onClick={() => setIsMenuOpen(!isMenuOpen)}
-                        className={`p-2 rounded-lg ${darkMode ? "bg-gray-700" : "bg-gray-200"} `}  
-                        >
-                            <Menu className={`w-5 h-5 ${darkMode ? 'text-white' : 'text-gray-700'}`}/>
-
-                        </motion.button>
-                    </div>
-                </div>
-                {isMenuOpen && (
-                    <motion.div 
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.3}}
-                    className={`absolute top-full left-0 right-0 mt-2 lg:hidden ${darkMode ? 'bg-gray-900/95' : 'bg-white/95'} backdrop-blur-lg rounded-xl shadow-lg border ${darkMode ? 'border-gray-700' : 'border-gray-200'}`}
-                    >
-                        <div className="px-4 py-3 space-y-2">
-                            {navitems.map((item) => (
-                                <a
-                                    key={item.name}
-                                    href={item.href}
-                                    onClick={() => {
-                                        handleNavClick(item.name);
-                                    }}
-                                    className="block"
-                                >
-                                    <motion.div
-                                        whileHover={{x:5}}
-                                        className={`py-3 px-4 rounded-lg text-center ${activeSection === item.name.toLowerCase() ? darkMode ? 'bg-gray-800' : 'bg-orange-50' : '' }`}
-                                    >
-                                        <span className={`font-medium ${activeSection === item.name.toLowerCase() ? colors.textActive : colors.textSecondary}`}>
-                                            {item.name}
-                                        </span>
-                                    </motion.div>
-                                </a>
-                            ))}
-
-                            <motion.a
-                              href="#contact"
-                                onClick={()=>setIsMenuOpen(false)}
-                                whileTap={{scale:0.95}}
-                                className={`block py-3 px-4 text-center font-semibold rounded-lg bg-linear-to-r ${colors.button} text-white shadow-md hover:shadow-lg transition-shadow`}>
-                                    Hire me
-                            </motion.a>
-
-                        </div>
-                    </motion.div>
-                )}
-            </motion.nav>
+        <div className="hidden items-center gap-8 md:flex">
+          {navItems.map((item) => (
+            <a
+              key={item.name}
+              href={item.href}
+              className={`text-sm font-medium transition-colors hover:text-orange-500 ${
+                darkMode ? "text-slate-300" : "text-slate-600"
+              }`}
+            >
+              {item.name}
+            </a>
+          ))}
         </div>
-    )
+
+        <div className="flex items-center gap-2">
+          <a
+            href="#contact"
+            className="hidden rounded-full bg-orange-500 px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-orange-600 sm:inline-flex"
+          >
+            Get in touch
+          </a>
+          <button
+            type="button"
+            onClick={toggleDarkMode}
+            className={`rounded-full p-2 transition-colors ${
+              darkMode
+                ? "bg-white/10 text-amber-300 hover:bg-white/15"
+                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+            }`}
+            aria-label={`Switch to ${darkMode ? "light" : "dark"} mode`}
+          >
+            {darkMode ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen((open) => !open)}
+            className={`rounded-full p-2 md:hidden ${
+              darkMode
+                ? "bg-white/10 text-white"
+                : "bg-slate-100 text-slate-700"
+            }`}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+          >
+            {isMenuOpen ? <X size={19} /> : <Menu size={19} />}
+          </button>
+        </div>
+
+        {isMenuOpen && (
+          <div
+            id="mobile-navigation"
+            className={`absolute inset-x-0 top-full mt-2 rounded-2xl border p-3 shadow-xl md:hidden ${
+              darkMode
+                ? "border-white/10 bg-[#0b1220]"
+                : "border-slate-200 bg-white"
+            }`}
+          >
+            {navItems.map((item) => (
+              <a
+                key={item.name}
+                href={item.href}
+                onClick={closeMenu}
+                className={`block rounded-xl px-4 py-3 text-sm font-medium hover:bg-orange-500/10 hover:text-orange-500 ${
+                  darkMode ? "text-slate-200" : "text-slate-700"
+                }`}
+              >
+                {item.name}
+              </a>
+            ))}
+            <a
+              href="#contact"
+              onClick={closeMenu}
+              className="mt-1 block rounded-xl bg-orange-500 px-4 py-3 text-center text-sm font-semibold text-white"
+            >
+              Get in touch
+            </a>
+          </div>
+        )}
+      </nav>
+    </header>
+  );
 }
 
 export default Navbar;
