@@ -60,6 +60,13 @@ const projects = [
     color: "from-indigo-500/20 to-sky-500/5",
   },
   {
+    name: "Nexen Advisory",
+    url: "https://nexen.al/",
+    category: "Frontend development",
+    mark: "NEXEN",
+    color: "from-teal-500/20 to-cyan-500/5",
+  },
+  {
     name: "Monster Energy Albania",
     url: "https://www.monsterenergy.com/sq-al/",
     category: "Website maintenance",
